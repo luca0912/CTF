@@ -1,0 +1,9 @@
+GET /api/tickets/1 HTTP/1.1
+Host: 2b3f82dc-c06e-4b7a-a36e-b99ee08d04b8.offsec.m0lecon.it:8001
+Accept-Language: en-US,en;q=0.9
+Accept: application/json, text/plain, */*
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36
+Referer: http://2b3f82dc-c06e-4b7a-a36e-b99ee08d04b8.offsec.m0lecon.it:8001/tickets
+Accept-Encoding: gzip, deflate, br
+Cookie: connect.sid=s%3AAJ6GhxduYDkOmYOhvImDAADcIS8m1I7N.DYDsQ0NH8sl4U8rIiEUSWQPLib%2BpM3X0NEHFMwYXuIk
+Connection: keep-alive

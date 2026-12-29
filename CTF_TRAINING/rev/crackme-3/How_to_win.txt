@@ -1,0 +1,7 @@
+Open angr:
+1) import angr
+2) p = angr.Project("./crackme-3", load_options={"auto_load_libs": False})
+3) sm = p.factory.simulation_manager(p.factory.entry_state())
+4) sm.explore(find=lambda s: b"Correct!" in s.posix.dumps(1))
+5) print(sm.found[0].posix.dumps(0))
+Output should be I0A0Q1d00d1Q0A0I

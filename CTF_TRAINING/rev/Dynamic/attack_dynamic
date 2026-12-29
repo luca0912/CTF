@@ -1,0 +1,2 @@
+Run the command 
+    - ldd ./dynamic  #find for shared libraries necessary for the program and their locations on disk

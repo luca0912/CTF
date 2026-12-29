@@ -1,0 +1,56 @@
+digraph {
+graph [ordering = out]
+edge [arrowhead = none, penwidth = 1.6, fontsize = 30]
+node [shape = point, width = 0, height = 0, fontsize = 30]
+Trace [label = <A trace has been found.<br/>
+>, shape = plaintext]
+P0__0 [label = "Honest Process", shape = plaintext]
+P__0 [label = "Attacker", shape = plaintext]
+Trace -> P0__0 [label = "", style = invisible, weight = 100]{rank = same; P0__0 P__0}
+P0__0 -> P0__1 [label = <>, weight = 100]
+/*RPar */
+P0__1 -> P0_1__1 [label = <>]
+P0__1 -> P0_0__1 [label = <>]
+P0__1 [label = "", fixedsize = false, width = 0, height = 0, shape = none]
+{rank = same; P0_0__1 P0_1__1}
+P0_0__1 [label = "!", shape = ellipse]
+P0_1__1 [label = "!", shape = ellipse]
+P0_1_0__1 [label = "", fixedsize = false, width = 0, height = 0, shape = none]
+P0_1__1 -> P0_1_0__1 [label = <>, weight = 100]
+P0_1_0__1 -> P0_1_0__2 [label = <>, weight = 100]
+P0_1_0__2 [shape = plaintext, label = <<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"> <TR><TD>Beginning of process <FONT COLOR="darkgreen">p_Client</FONT></TD></TR><TR><TD><FONT COLOR="darkgreen">{7}</FONT><FONT COLOR="blue">event</FONT> client_sends_A(exp_mod(exp_mod(bytes_to_long(<br/>
+pwd),value_2,p),randint(value_2,p),p))</TD></TR></TABLE>>]
+P0_1_0__2 -> P0_1_0__3 [label = <>, weight = 100]
+P0_1_0__3 -> P0_1_0__4 [label = <>, weight = 100]
+P0_0__2 [label = "", style = invisible]
+P0_0__1 -> P0_0__2 [label = <>, weight = 100, style = invisible]
+P__0 -> P__1 [label = <>, weight = 100]
+{rank = same; P__1 P0_0__2 P0_1_0__4}
+P0_1_0__4 -> P0_1_0__5 [label = <>, weight = 100]
+P__1 -> P__2 [label = <>, weight = 100]
+{rank = same; P__2 P0_1_0__5}
+P0_1_0__5 -> P__2 [label = <~M = exp_mod(exp_mod(bytes_to_long(pwd),value_2,<br/>
+p),randint(value_2,p),p)>, arrowhead = normal]
+P0_1_0__5 -> P0_1_0__6 [label = <>, weight = 100]
+P0_0__3 [label = "", style = invisible]
+P0_0__2 -> P0_0__3 [label = <>, weight = 100, style = invisible]
+P__2 -> P__3 [label = <>, weight = 100]
+{rank = same; P__3 P0_0__3 P0_1_0__6}
+P0_1_0__6 -> P0_1_0__7 [label = <>, weight = 100]
+P0_0__4 [label = "", style = invisible]
+P0_0__3 -> P0_0__4 [label = <>, weight = 100, style = invisible]
+P__3 -> P__4 [label = <>, weight = 100]
+{rank = same; P__4 P0_0__4 P0_1_0__7}
+P0_1_0__7 -> P0_1_0__8 [label = <>, weight = 100]
+P__4 -> P__5 [label = <>, weight = 100]
+{rank = same; P__5 P0_1_0__8}
+P0_1_0__8 -> P__5 [label = <a_2>, dir = back, arrowhead = normal]
+P0_1_0__8 -> P0_1_0__9 [label = <>, weight = 100]
+P0_0__5 [label = "", style = invisible]
+P0_0__4 -> P0_0__5 [label = <>, weight = 100, style = invisible]
+P__5 -> P__6 [label = <>, weight = 100]
+{rank = same; P__6 P0_0__5 P0_1_0__9}
+P0_1_0__9 -> P0_1_0__10 [label = <>, weight = 100]
+P0_1_0__10 [color = red, shape = plaintext, label = <<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"> <TR><TD><FONT COLOR="darkgreen">{10}</FONT><FONT COLOR="blue">event</FONT> client_receives_B(a_2)</TD></TR></TABLE>>]
+P0_1_0__10 -> P0_1_0__11 [label = <>, weight = 100]
+}

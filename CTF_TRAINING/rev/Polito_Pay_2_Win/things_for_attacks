@@ -1,0 +1,65 @@
+luca@fedora:~/Desktop/Exams to study/Security Verification and Testing/CTF/rev/Polito_Pay_2_Win/game-linux/game/lib$ r2 -w libgame.so
+ERROR: Cannot determine entrypoint, using 0x000021f0
+WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+[0x000021f0]> aaaa
+INFO: Analyze all flags starting with sym. and entry0 (aa)
+INFO: Analyze imports (af@@@i)
+INFO: Analyze entrypoint (af@ entry0)
+INFO: Analyze symbols (af@@@s)
+INFO: Analyze all functions arguments/locals (afva@@@F)
+INFO: Analyze function calls (aac)
+INFO: Analyze len bytes of instructions for references (aar)
+INFO: Finding and parsing C++ vtables (avrr)
+INFO: Analyzing methods (af @@ method.*)
+INFO: Recovering local variables (afva@@@F)
+INFO: Type matching analysis for all functions (aaft)
+INFO: Propagate noreturn information (aanr)
+INFO: Scanning for strings constructed in code (/azs)
+INFO: Finding function preludes (aap)
+INFO: Enable anal.types.constraint for experimental type propagation
+[0x000021f0]> s @sym.is_game_valid__
+0x30f7
+[0x000030f7]> wa mov eax, 1
+INFO: Written 5 byte(s) (mov eax, 1) = wx b801000000 @ 0x000030f7
+[0x000030f7]> s 0x000030fc
+[0x000030fc]> wa ret
+INFO: Written 1 byte(s) (ret) = wx c3 @ 0x000030fc
+[0x000030fc]> pd 10
+│           0x000030fc      c3             ret
+│           0x000030fd      ec             in al, dx
+│           0x000030fe      90             nop
+│           0x000030ff      0000           add byte [rax], al
+│           0x00003101      0064488b       add byte [rax + rcx*2 - 0x75], ah
+│           0x00003105      0425           add al, 0x25
+│           0x00003107      2800           sub byte [rax], al
+│           0x00003109      0000           add byte [rax], al
+│           0x0000310b      488945f8       mov qword [canary], rax
+│           0x0000310f      31c0           xor eax, eax
+[0x000030fc]> s 0x000030f7
+[0x000030f7]> pd 2
+┌ 322: sym.is_game_valid__ ();
+│ afv: vars(14:sp[0x10..0x8c])
+│           0x000030f7      b801000000     mov eax, 1                  ; is_game_valid()
+│           0x000030fc      c3             ret
+
+
+Part 1:
+#always want to return true for the string that check if the program has been modified
+
+In radare2:
+s @sym.is_game_valid__
+wa mov eax, 1
+wa ret
+  
+Part 2:
+# check if you have enough money to buy the item. We want to fix it so it is possible to buy it always
+else if (*(ulong *)(param_1 + 0x10) < *(ulong *)(piVar1 + (long)param_2 * 8 + 6)) {
+    uVar2 = 0;
+  }
+
+In radare2:
+s 0x00003593
+wa jmp 0x359f
+
+Add a print to show the flag in the market function in python so that when we press on the item, it will show the flag
+

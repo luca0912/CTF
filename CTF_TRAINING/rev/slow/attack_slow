@@ -1,0 +1,12 @@
+void FUN_004004b6(long param_1)
+
+change call to function FUN_004004b6((long)local_c); with a nop instruction
+
+Open radare2
+
+- point to instruction 0x00400d75 
+    command: s 0x00400d75
+- reopen radare2 in write mode
+    command: oo+
+- insert a nop (0x90 instruction)
+    command: wao nop

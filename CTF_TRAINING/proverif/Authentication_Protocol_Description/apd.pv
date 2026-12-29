@@ -1,0 +1,88 @@
+(* Password-Authenticated Key Exchange Protocol *)
+
+(* Types *)
+type long.
+type exponent.
+type key.
+type host.
+const value_2: long.
+
+(* Bytes to Long convertion *)
+fun bytes_to_long(bitstring): long.
+reduc forall x:bitstring; long_to_bytes(bytes_to_long(x)) = x.
+
+(* randint *)
+fun randint(long, long): long.
+equation forall min: long, max:long, rand:long; randint(min, max) <> min.
+equation forall min: long, max:long, rand:long; randint(min, max) <> max.
+
+(* exponent operation*)
+fun exp_mod(long, long, long): long.
+
+fun hash(bitstring): bitstring.
+equation forall x: bitstring; hash(x) = hash(x).
+
+free c: channel.
+free p: long.
+free pwd: bitstring [private].
+free flag: bitstring[private].
+
+query attacker(pwd).
+query attacker(flag).
+
+(* Test authentication *)
+event client_sends_A(long).
+event server_receives_A(long).
+query x:long; inj-event(server_receives_A(x)) ==> inj-event(client_sends_A(x)).
+event client_receives_B(long).
+event server_sends_B(long).
+query x:long; inj-event(client_receives_B(x)) ==> inj-event(server_sends_B(x)).
+event client_sends_C(bitstring).
+event server_sends_R(bitstring).
+query x:bitstring; inj-event(server_sends_R(x)) ==> inj-event(client_sends_C(x)).
+
+(* Test reachability *)
+event endClient().
+event endServer().
+query event(endClient()).
+query event(endServer()).
+
+let p_Client(pwd: bitstring, p: long) =
+    let r = bytes_to_long(pwd) in
+    let g = exp_mod(r,value_2,p) in
+    let a = randint(value_2, p) in 
+    event client_sends_A(exp_mod(g,a,p));
+    out(c, exp_mod(g,a,p));
+    in(c, B:long);
+    event client_receives_B(B);
+    let k = exp_mod(B,a,p) in
+    let h = long_to_bytes(k) in
+    let s = hash(h) in
+    event client_sends_C(s);
+    out(c, hash(hash(s)));
+    in(c, R:bitstring);
+    if R = hash(s) then
+        out(c, flag);
+    event endClient(); 0.
+
+let p_Server(pwd: bitstring, p: long) = 
+    in(c, A: long);
+    event server_receives_A(A); 
+    let r = bytes_to_long(pwd) in
+    let g = exp_mod(r,value_2,p) in
+    let b = randint(value_2, p) in
+    event server_sends_B(exp_mod(g,b,p));
+    out(c, exp_mod(g,b,p));
+    let k = exp_mod(A,b,p) in
+    let h = long_to_bytes(k) in
+    let s = hash(h) in
+    in(c, C:bitstring);
+    event server_sends_R(s);
+    out(c, hash(s));
+    event endServer(); 0.
+
+process 
+(   
+    !p_Client(pwd, p) |
+    !p_Server(pwd, p)
+)

