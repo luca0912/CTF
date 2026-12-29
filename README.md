@@ -6,7 +6,7 @@ All scripts are developed for educational purposes and tested in controlled lab 
 
 ## Categories Covered
 
-### Binary Exploitation (Pwn)
+### Binary Exploitation
 Challenges focused on memory corruption vulnerabilities, low-level debugging, and bypassing modern binary mitigations (using tools like `pwntools`, `GDB`, and `Ghidra`):
 * **Stack-Based Exploitation:** Buffer Overflows, Shellcode Injection, and Stack Canary bypasses.
 * **Code Reuse Attacks:** Return-Oriented Programming (ROP chains) and `ret2libc`.
